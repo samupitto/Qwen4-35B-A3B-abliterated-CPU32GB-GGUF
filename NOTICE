@@ -1,0 +1,12 @@
+This repository contains a patch against ik_llama.cpp (https://github.com/ikawrakow/ik_llama.cpp),
+commit bc40f75, which is MIT licensed:
+  Copyright (c) 2023-2024 The ggml authors
+  Copyright (c) 2023-2024 The llama.cpp authors
+  Copyright (c) 2024-2025 The ik_llama.cpp authors
+
+No model weights are included in this repository.
+The model weights referenced here are derived from Qwen/Qwen4-35B-A3B (Apache-2.0, Copyright 2026 Alibaba Cloud)
+via unsloth/Qwen4-35B-A3B-GGUF (Apache-2.0) and SC117/Qwen4-35B-A3B-abliterated-UD-GGUF (Apache-2.0).
+The weights have been modified (requantized); see the Hugging Face model card.
+
+HumanEval (https://github.com/openai/human-eval) is MIT licensed and is not included; it was used for evaluation only.
