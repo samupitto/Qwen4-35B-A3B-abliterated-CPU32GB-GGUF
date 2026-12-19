@@ -1,5 +1,24 @@
 # Qwen4-35B-A3B-abliterated-CPU32GB-GGUF
 
+![badges](https://img.shields.io/badge/CPU-only-blue) ![ctx](https://img.shields.io/badge/context-48k-purple) ![RAM](https://img.shields.io/badge/RAM-32GB-green) ![GGUF](https://img.shields.io/badge/GGUF-MIX--Q4__K-yellow)
+
+**A 35B MoE that runs on a small GPU-less mini-PC:** 28.70 tok/s decode (SPEED5, in-sample) on a Ryzen 7 4800U at a 16 W SMU cap, 32 GB RAM, 48k context, no GPU offload. HumanEval 148/164. Weights ~30 GB, trunk resident ~18 GiB, PLE table file-backed.
+
+![Decode chart](chart.svg)
+
+## Quickstart
+```bash
+hf download samupitto/Qwen4-35B-A3B-abliterated-CPU32GB-GGUF --local-dir ./qwen4-cpu32gb
+git clone https://github.com/samupitto/Qwen4-35B-A3B-abliterated-CPU32GB-GGUF
+cd Qwen4-35B-A3B-abliterated-CPU32GB-GGUF
+# follow README build, then scripts/run-server.sh serves OpenAI-compatible endpoint at 48k
+```
+Requirements: Linux x86-64 AVX2, 32 GB RAM, ~31 GB disk, patched ik_llama.cpp from GitHub repo (mainline lacks IQ3_K). Abliterated base: review outputs.
+
+## Try / report your hardware
+Post your CPU, RAM, threads, power cap and tok/s in Discussions. Same-protocol numbers welcome; no baseline comparisons claimed here.
+
+
 Runtime patch, scripts and measurements for running **Qwen4-35B-A3B (abliterated)** as a mixed-precision GGUF
 on CPU with [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) (commit `bc40f75`).
 The weights are on Hugging Face: `samupitto/Qwen4-35B-A3B-abliterated-CPU32GB-GGUF`.
